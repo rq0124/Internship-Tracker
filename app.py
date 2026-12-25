@@ -1,6 +1,6 @@
 from datetime import date
 import streamlit as st
-from database import add_internship, get_internship
+from database import add_internship, get_internship, update_status
 import pandas as pd
 
 st.title("Internship Tracker")
@@ -31,7 +31,7 @@ if add_job == True:
 internship = get_internship()
 
 df = pd.DataFrame(internship, columns=[
-    "",
+    "ID",
     "Company",
     "Position",
     "Location",
@@ -40,7 +40,8 @@ df = pd.DataFrame(internship, columns=[
     "Description"
 ])
 
-# edited_df = st.data_editor(df, hide_index=True)
+df = df.set_index("ID")
+df.insert(0, "", range(1, len(df) + 1))
 
 edited_df = st.data_editor(
                         df,
@@ -60,6 +61,18 @@ edited_df = st.data_editor(
                         ]
                     )
 
+
+
+save_changes = st.button("Save Changes")
+
+if save_changes == True:
+    df_soa = df["Stage of Application"]
+    edited_df_soa = edited_df["Stage of Application"]
+    changes = df_soa != edited_df_soa #where they are different
+    filtered_df = edited_df[changes]
+    for index, row in filtered_df.iterrows():
+        update_status(index, row["Stage of Application"])
+    st.success("Changes saved!")
 
 
 
