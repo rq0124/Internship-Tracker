@@ -42,6 +42,17 @@ def get_internship():
     
     return internships
 
+def update_status(internship_id, new_status):
+    connection = sqlite3.connect("internships.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""UPDATE internships
+                   SET status = ?
+                   WHERE id = ?""",
+                   (new_status, internship_id))
+    
+    connection.commit()
+    connection.close()
 
 connection.commit()
 connection.close()
