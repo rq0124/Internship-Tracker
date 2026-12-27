@@ -54,5 +54,16 @@ def update_status(internship_id, new_status):
     connection.commit()
     connection.close()
 
+def delete_internship(internship_id):
+    connection = sqlite3.connect("internships.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""DELETE FROM internships
+                   WHERE id = ?""",
+                   (internship_id,))
+    
+    connection.commit()
+    connection.close()
+
 connection.commit()
 connection.close()
